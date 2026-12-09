@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Карточки для подготовки к ИКМ по ВКН и МТП.">
+  <meta name="theme-color" content="#181714">
+  <title>Сессия — тренажёр ВКН и МТП</title>
+  <link rel="stylesheet" href="style.css">
+  <script>window.studyBank = {};</script>
+  <script src="vkn.js" defer></script>
+  <script src="mtp.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">▰</span> Сессия<span class="brand-note">Тренажёр ИКМ</span></div>
+      <nav class="tabs" aria-label="Предмет">
+        <a id="tab-vkn" href="#vkn">ВКН</a>
+        <a id="tab-mtp" href="#mtp">МТП</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">ПОДГОТОВКА К ИКМ</p><h1 id="subject">ВКН</h1><p id="subtitle">Экзаменационные вопросы</p></div>
+      <div class="progress-box">
+        <div class="progress-title"><strong>Ваш прогресс</strong><span id="progress-value"></span></div>
+        <progress id="progress" aria-label="Карточки с отметкой Знаю"></progress>
+        <div id="progress-note"></div>
+      </div>
+    </section>
+    <div class="workspace">
+      <aside class="filters" aria-label="Фильтры карточек">
+        <h2>Подборка</h2>
+        <label for="section">Раздел</label>
+        <select id="section"></select>
+        <label for="status">Статус</label>
+        <select id="status">
+          <option value="all">Все карточки</option>
+          <option value="new">Без отметки</option>
+          <option value="again">На повторение</option>
+          <option value="known">Знаю</option>
+        </select>
+        <label for="search">Поиск по вопросам</label>
+        <input id="search" type="search" placeholder="Например, алгоритм">
+        <button id="shuffle" class="button secondary wide" type="button" aria-pressed="false">Перемешать</button>
+        <button id="browse" class="button secondary wide" type="button" aria-expanded="false" aria-controls="catalog">Список карточек</button>
+      </aside>
+      <div class="study">
+        <section class="catalog" id="catalog" hidden aria-label="Список карточек">
+          <h2>Список карточек</h2>
+          <ol id="results"></ol>
+        </section>
+        <article class="card" id="card">
+          <div class="card-meta">
+            <span class="tag" id="topic"></span>
+            <span id="position" aria-live="polite"></span>
+          </div>
+          <div id="state" class="state"></div>
+          <h2 id="question" tabindex="-1"></h2>
+          <p id="prompt">Сформулируйте ответ, затем сверьтесь с материалом.</p>
+          <button id="reveal" class="button primary" type="button" aria-expanded="false" aria-controls="answer">Показать ответ</button>
+          <section id="answer" class="answer" hidden aria-label="Ответ"></section>
+          <div id="grade" class="grade" hidden>
+            <button id="again" class="button secondary" type="button">Повторить</button>
+            <button id="known" class="button green" type="button">Знаю</button>
+          </div>
+        </article>
+        <section id="empty" class="card" hidden>
+          <h2>В подборке нет карточек</h2>
+          <p>Измените фильтры или очистите поиск.</p>
+          <button id="reset" class="button secondary" type="button">Сбросить фильтры</button>
+        </section>
+        <div class="pager" id="pager">
+          <button id="prev" class="button secondary" type="button">Назад</button>
+          <button id="next" class="button secondary" type="button">Далее</button>
+        </div>
+        <div id="feedback" class="sr-only" role="status"></div>
+      </div>
+    </div>
+    <footer><span id="source"></span><span>Отметки сохраняются в этом браузере</span></footer>
+    <noscript>Для работы тренажёра включите JavaScript.</noscript>
+  </main>
+</body>
+</html>
